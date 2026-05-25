@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MÚSICA</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <link rel="shortcut icon" href="mari2.png" />
+  
+  <style>
+    * { margin: 0; padding: 0; }
+    body { overflow: hidden; }
+
+    /* Nombre de la canción actual arriba al centro */
+    #info {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      color: #fff;
+      font-family: monospace;
+      font-size: 14px;
+      background: rgba(0,0,0,0.65);
+      padding: 6px 20px;
+      border-radius: 20px;
+      border: 1px solid #FF4500;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── AUDIO ── -->
+  <audio id="musica" loop></audio>
+
+  <!-- ── INFO CANCIÓN ACTUAL ── -->
+  <div id="info">¡DALE PLAY!</div>
+
+  <a-scene background="color: #0a0a0f" vr-mode-ui="enabled: false">
+
+    <!-- ── ASSETS DE LA ESCENA ── -->
+    <a-assets>
+      <a-asset-item id="modelo" src="scene.glb"></a-asset-item>
+    </a-assets>
+    
+    <!-- MODELO GLTF -->
+    <a-entity
+      id="equipo"
+      gltf-model="#modelo"
+      position="0 0 10"
+      rotation="90 0 0"
+      scale="4 4 4"
+    ></a-entity>
+    
+    <!-- ── LUCES ── -->
+    <a-light type="ambient" color="#FFF"></a-light>
+    <a-light type="point" intensity="2.5" position="45 10 40"></a-light>
+
+    <!-- Anillos giratorios GRANDES -->
+     <a-torus position="60 0 -150" radius="150" radius-tubular="2" color="#FF4500" opacity="0.6"
+      animation="property:rotation;to:0 0 360;loop:true;dur:14000;easing:linear"></a-torus>
+    <a-torus position="60 0 -120" radius="120" radius-tubular="2" color="#FF4500" opacity="0.4"
+      animation="property:rotation;to:0 360 0;loop:true;dur:18000;easing:linear"></a-torus>
+    <a-torus position="60 0 -100" radius="100" radius-tubular="1" color="#FFD700" opacity="0.2"
+     animation="property:rotation;to:360 0 360;loop:true;dur:12000;easing:linear"></a-torus>
+
+    <!-- Botón ANTERIOR -->
+    <a-box class="clickable" position="40 4 15" width="2" height="2" depth="0.01"
+      opacity="0" boton-anterior></a-box>
+
+    <!-- Botón PAUSA / PLAY -->
+    <a-box class="clickable" position="51 4 15" width="8" height="2" depth="0.01"
+      opacity="0" boton-pausa></a-box>
+
+    <!-- Botón SIGUIENTE -->
+    <a-box class="clickable" position="44 4 15" width="2" height="2" depth="0.01"
+      opacity="0" boton-siguiente></a-box>
+
+
+
+    <!-- CUADROS COSTADO IZQUIERDOOO-->
+    <!-- Canción 1-->
+    <a-box class="clickable" position="-36 -5.5 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 0" color="yellow"></a-box>
+
+    <!-- Canción 2-->
+    <a-box class="clickable" position="-27.5 -5.5 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 1" color="yellow"></a-box>
+
+    <!-- Canción 3 -->
+    <a-box class="clickable" position="-18.5 -5.5 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 2" color="yellow"></a-box>
+
+    <!-- Canción 4 -->
+    <a-box class="clickable" position="-10 -5.5 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 3" color="yellow"></a-box>  
+
+
+    <!-- Canción 5-->
+    <a-box class="clickable" position="-36 -14.5 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 4" color="yellow"></a-box>
+
+    <!-- Canción 6-->
+    <a-box class="clickable" position="-27.5 -14.5 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 5" color="yellow"></a-box>
+
+    <!-- Canción 7 -->
+    <a-box class="clickable" position="-18.5 -14.5 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 6" color="yellow"></a-box>
+
+    <!-- Canción 8 -->
+    <a-box class="clickable" position="-10 -14.5 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 7" color="yellow"></a-box>
+
+
+    <!-- Canción 9-->  
+    <a-box class="clickable" position="-36 -23 15" width="4" height="4" depth="0.01"
+    opacity="50" boton-cancion="index: 8" color="yellow"></a-box>
+
+    <!-- Canción 10-->
+    <a-box class="clickable" position="-27.5 -23 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 9" color="yellow"></a-box>
+
+    <!-- Canción 11 -->
+    <a-box class="clickable" position="-18.5 -23 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 10" color="yellow"></a-box>
+
+    <!-- Canción 12 -->
+    <a-box class="clickable" position="-10 -23 15" width="4" height="4" depth="0.01"
+      opacity="50" boton-cancion="index: 11" color="yellow"></a-box>  
+
+
+    <!-- NUMEROOOS EN LA PLACA ESA-->
+    <!-- Canción 1-->
+    <a-box class="clickable" position="2 6.5 15" width="3" height="2" depth="0.01"
+      opacity="0" boton-cancion="index: 0" color="yellow"></a-box>
+
+    <!-- Canción 2-->
+    <a-box class="clickable" position="8 6.5 15" width="3" height="2" depth="0.01"
+      opacity="0" boton-cancion="index: 1" color="yellow"></a-box>
+
+    <!-- Canción 3 -->
+    <a-box class="clickable" position="14 6.5 15" width="3" height="2" depth="0.01"
+      opacity="0" boton-cancion="index: 2" color="yellow"></a-box>
+
+    <!-- Canción 4 -->
+    <a-box class="clickable" position="20 6.5 15" width="3" height="2" depth="0.01"
+      opacity="0" boton-cancion="index: 3" color="yellow"></a-box>  
+    
+    <!-- Canción 1-->
+    <a-box class="clickable" position="2 3 15" width="3" height="2" depth="0.01"
+      opacity="0" boton-cancion="index: 4" color="yellow"></a-box>
+
+    <!-- Canción 2-->
+    <a-box class="clickable" position="8 3 15" width="3" height="2" depth="0.01"
+      opacity="0" boton-cancion="index: 5" color="yellow"></a-box>
+
+    <!-- Canción 3 -->
+    <a-box class="clickable" position="14 3 15" width="3" height="2" depth="0.01"
+      opacity="0" boton-cancion="index: 6" color="yellow"></a-box>
+
+    <!-- Canción 4 -->
+    <a-box class="clickable" position="20 3 15" width="3" height="2" depth="0.01"
+      opacity="0" boton-cancion="index: 7" color="yellow"></a-box>  
+
+
+    <!-- ── FONDO ── -->
+    <a-sky color="#5E3F8C"></a-sky>
+
+    <!-- ── CÁMARA ── -->
+    <a-entity position="60 0 100">
+      <a-camera>
+        <a-cursor
+          color="#FF4500"
+          raycaster="objects: .clickable"
+          fuse="false"
+        ></a-cursor>
+      </a-camera>
+    </a-entity>
+
+  </a-scene>
+
+  <!-- CONTROL DE VOLUMEN -->
+  <div id="volumen" style="
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid #fff200;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-family: monospace;
+    color: #fff;
+    font-size: 13px;
+  ">
+    <span>Vol-</span>
+    <input type="range" min="0" max="100" value="50" id="slider"
+      style="width: 150px; accent-color: #fffb18; cursor: pointer;">
+    <span>Vol+</span>
+    <span id="pct" style="color:#ffef75; min-width:35px;">50%</span>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
